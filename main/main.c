@@ -1,10 +1,4 @@
-
-#include <stdio.h>
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
-#include "esp_log.h"
-#include "i2c_bus.h"
-#include "bme280.h" // Header
+#include "header.h"
 
 // Define the GPIO pin
 #define I2C_MASTER_SDA_IO 21
@@ -63,6 +57,16 @@ void bme_task(void *pvParameters)
 
 void app_main(void)
 {
+    esp_err_t ret = nvs_flash_init();
+    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND)
+    {
+        ESP_ERROR_CHECK(nvs_flash_erase());
+        ret = nvs_flash_init();
+    }
+    ESP_ERROR_CHECK(ret);
+
+    wifi_init();
+
     // Create the sensor reading task
     xTaskCreate(bme_task, "bme_task", 2048, NULL, 5, NULL);
 }

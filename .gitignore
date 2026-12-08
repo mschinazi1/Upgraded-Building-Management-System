@@ -26,6 +26,7 @@ build/
 sdkconfig
 sdkconfig.old
 managed_components/
+Kconfig.projbuild
 
 # ESP-IDF specific build outputs
 *.bin
