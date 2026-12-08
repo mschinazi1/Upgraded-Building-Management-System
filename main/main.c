@@ -15,7 +15,7 @@ static i2c_bus_handle_t i2c_bus = NULL;
 static bme280_handle_t bme280 = NULL;
 
 // Tag for logging
-static const char *TAG = "BME280_SENSOR";
+static const char *TAG = "BME280";
 
 void bme_task(void *pvParameters)
 {
@@ -49,7 +49,7 @@ void bme_task(void *pvParameters)
             bme280_read_pressure(bme280, &pressure) == ESP_OK)
         {
 
-            ESP_LOGI(TAG, "Temperature: %.1f°C, Humidity: %.2f%%, Pressure: %.2f hPa", temperature, humidity, pressure);
+            ESP_LOGI(TAG, "Temperature: %.1f°C/%.1f°F, Humidity: %.2f%%, Pressure: %.2f hPa", temperature, (temperature * 1.8) + 32, humidity, pressure);
         }
         else
         {
